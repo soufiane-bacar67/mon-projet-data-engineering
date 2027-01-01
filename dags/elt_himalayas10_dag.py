@@ -1,12 +1,12 @@
-from airflow.sdk import DAG
-from airflow.providers.standard.operators.python import PythonOperator
-from airflow.providers.standard.operators.bash import BashOperator
+from datetime import timedelta
+
 import pendulum
-from datetime import datetime , timedelta
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import DAG
 
 #import le module et la fonction d'extraction depuis rest_api_pipeline
 from rest_api_pipeline import extraire_job_himalayas
-
 
 default_arg ={
     "retries":8, # essai 8 fois 

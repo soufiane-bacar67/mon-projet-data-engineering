@@ -1,6 +1,7 @@
-import dlt 
+import dlt
 from dlt.pipeline.exceptions import PipelineStepFailed
 from dlt.sources.rest_api import rest_api_source
+
 
 def extraire_job_himalayas ():
     source = rest_api_source({
