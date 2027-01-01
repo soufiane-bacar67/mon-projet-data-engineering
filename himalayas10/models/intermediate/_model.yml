@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_groupe_domaine
+    description: table de groupe dont on va pointer sa cle dans fact_table
+    columns:
+      - name: id_guid
+        description: "Identifiant unique de l'offre (GUID)."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: groupe_domaine_key
+        data_tests:
+          - not_null 
+
+  - name: int_groupe_location_restrictions
+    description: table de groupe dont on va pointer sa cle dans fact_table
+    columns:
+      - name: id_guid
+        description: "Identifiant unique de l'offre (GUID)."
+        data_tests:
+          - not_null
+          - unique
+      - name: groupe_pays_key
+        data_tests:
+          - not_null 
+
+  - name: int_groupe_metier
+    description: table de groupe dont on va pointer sa cle dans fact_table
+    columns:
+      - name: id_guid
+        description: "Identifiant unique de l'offre (GUID)."
+        data_tests:
+          - not_null
+          - unique
+      - name: groupe_metier_key
+        data_tests:
+          - not_null 
+
+  
+  - name: int_groupe_seniority
+    description: table de groupe dont on va pointer sa cle dans fact_table
+    columns:
+      - name: id_guid
+        description: "Identifiant unique de l'offre (GUID)."
+        data_tests:
+          - not_null
+          - unique
+      - name: groupe_seniorite_key
+        data_tests:
+          - not_null 

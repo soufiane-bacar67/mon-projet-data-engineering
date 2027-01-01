@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_jobs
+    description: >
+      Nettoyage et typage de la table brute `raw.jobs`.
+      Une ligne par offre d'emploi. Les colonnes texte sont normalisées
+      (trim + lower) et les dates converties en timestamp.
+    columns:
+      - name: id_guid
+        description: "Identifiant unique de l'offre (GUID)."
+        data_tests:
+          - not_null
+          - unique
+
+
+
+      - name: _dlt_id
+        description: "Identifiant technique DLT de la ligne source."
+        data_tests:
+          - not_null
+          - unique
+
+
+

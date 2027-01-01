@@ -1,0 +1,12 @@
+services:
+  job_airflow: # un nom simple que je choisi moi même
+    build: .
+    command: standalone
+    env_file: .env
+    ports:
+      - "8080:8080" # le port celui de droite je choisi pas c'est airflow ,lui même qui choisi 
+    volumes: #pour le volume à gauche le << . >> represente la racine arborescence 
+             #suivi du dossier , à droite chemin du conteneur et pour airflow c'est (/opt/airflow)
+      - ./dags:/opt/airflow/dags
+      - ./himalayas10:/opt/airflow/himalayas10
+      - ~/.dbt:/home/airflow/.dbt # celui ci est attendu dans /home/airflow

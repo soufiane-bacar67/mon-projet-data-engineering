@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: dim_company
+    description: 
+    columns:
+      - name: company_key
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_domaine
+    description: 
+    columns:
+      - name: domaine_key
+        data_tests:
+          - not_null
+          - unique
+  
+  - name: dim_metier
+    description: 
+    columns:
+      - name: metier_key 
+        data_tests:
+          - not_null
+          - unique
+
+
+  - name: dim_seniorite
+    description: 
+    columns:
+      - name: seniorite_key
+        data_tests:
+          - not_null
+          - unique
+  
+
+  - name: fact_jobs
+    description: 
+    columns:
+      - name: company_key
+        data_tests:
+          - not_null
+      
+          - relationships:
+              arguments:
+                to: ref('dim_company')   # La table parente (dimension)
+                field: company_key 
+                
+ 
+      
+      - name: date_id
+        data_tests:
+          - not_null
+      
+          - relationships:
+              arguments:
+                to: ref('dim_date')   # La table parente (dimension)
+                field: date_id 
+      
+
+      - name: groupe_domaine_key
+        data_tests:
+          - not_null
+      
+          - relationships:
+              arguments:
+                to: ref('int_groupe_domaine')   # La table parente (dimension)
+                field: groupe_domaine_key
+      
+      - name: groupe_metier_key
+        data_tests:
+          - not_null
+      
+          - relationships:
+              arguments:
+                to: ref('int_groupe_metier')   # La table parente (dimension)
+                field: groupe_metier_key
+
+      - name: groupe_seniorite_key
+        data_tests:
+          - not_null
+      
+          - relationships:
+              arguments:
+                to: ref('int_groupe_seniority')   # La table parente (dimension)
+                field: groupe_seniorite_key
+      
+      - name: groupe_pays_key
+        data_tests:
+          - not_null
+      
+          - relationships:
+              arguments:
+                to: ref('int_groupe_location_restrictions')   # La table parente (dimension)
+                field: groupe_pays_key
+
+
+
+
+

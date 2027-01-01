@@ -1,0 +1,50 @@
+name: CI_CD_pipeline
+on: 
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest 
+    steps:
+      - name: copier le code dans ubuntu
+        uses: actions/checkout@v5
+
+      - name: verifier juste la proprete du code avec ruff
+        uses: astral-sh/ruff-action@v4.1.0
+        with:
+          args: check dags/
+
+      - name: construre l'image
+        run: docker build -t job-himalayas .
+
+
+  livrer:
+    needs: test 
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: recuperer le code 
+        uses: actions/checkout@v5
+
+      - name: identification et connexion au docker
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io 
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: executer docker build et puis push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+
+
+
+
