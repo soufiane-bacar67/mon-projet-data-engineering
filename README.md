@@ -61,7 +61,7 @@ Créer un fichier `.env` à la racine (dans .gitignore) :
 2. "dbt_transformation" : dbt vérifie la fraîcheur de la source 'jobs',
    puis construit et teste les modèles.
 
-Planification : tous les jours à 2h00 UTC, avec 3 réessais espacés de 5 minutes.
+Planification : tous les jours à 2h00 UTC.
 
 ## CI/CD
 - CI : vérification du code Python avec Ruff et construction de l'image.
